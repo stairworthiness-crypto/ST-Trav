@@ -1,0 +1,591 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ST Travels | Discover Bhutan</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    color: #333;
+    line-height: 1.6;
+}
+
+/* NAVIGATION */
+header {
+    background: #123d32;
+    color: white;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #f5c65d;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #f5c65d;
+}
+
+/* HERO */
+.hero {
+    height: 620px;
+    background:
+    linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.55)),
+    url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1800&q=85');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 21px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 28px;
+    background: #e5a928;
+    color: #172e26;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.btn:hover {
+    background: white;
+}
+
+/* GENERAL SECTIONS */
+section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    font-size: 34px;
+    color: #123d32;
+}
+
+.section-title p {
+    color: #777;
+    margin-top: 8px;
+}
+
+/* ABOUT */
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.about img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.about h2 {
+    color: #123d32;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+/* PACKAGES */
+.packages {
+    background: #f5f7f4;
+}
+
+.package-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,.08);
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card h3 {
+    color: #123d32;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* DESTINATIONS */
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.destination {
+    position: relative;
+    height: 280px;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.destination img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.destination:hover img {
+    transform: scale(1.1);
+}
+
+.destination h3 {
+    position: absolute;
+    bottom: 0;
+    color: white;
+    background: linear-gradient(transparent,rgba(0,0,0,.8));
+    width: 100%;
+    padding: 25px 15px 15px;
+}
+
+/* WHY US */
+.why-us {
+    background: #123d32;
+    color: white;
+    text-align: center;
+}
+
+.why-us h2 {
+    color: #f5c65d;
+    margin-bottom: 30px;
+    font-size: 34px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.feature h3 {
+    color: #f5c65d;
+    margin-bottom: 10px;
+}
+
+/* CONTACT */
+.contact {
+    background: #f5f7f4;
+}
+
+.contact-container {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.08);
+}
+
+.contact-container input,
+.contact-container textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.contact-container button {
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+/* FOOTER */
+footer {
+    background: #102b24;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+footer p {
+    margin: 5px;
+    font-size: 14px;
+}
+
+/* MOBILE */
+@media(max-width: 850px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .about,
+    .package-grid,
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .destination-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 480px) {
+    .destination-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        height: 500px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">ST TRAVELS</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#packages">Tour Packages</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<div class="hero" id="home">
+    <div>
+        <h1>Discover the Kingdom of Bhutan</h1>
+        <p>Experience the beauty, culture and happiness
+        of the Himalayan Kingdom.</p>
+        <a href="#packages" class="btn">Explore Our Tours</a>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="about">
+
+        <img src="https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=900&q=80"
+        alt="Bhutan landscape">
+
+        <div>
+            <h2>Welcome to ST Travels</h2>
+
+            <p>
+            ST Travels is a Bhutan-based travel and tourism
+            agency dedicated to providing memorable travel
+            experiences in the Kingdom of Bhutan.
+            </p>
+
+            <br>
+
+            <p>
+            From breathtaking Himalayan landscapes and
+            ancient monasteries to colourful festivals and
+            traditional Bhutanese hospitality, we help
+            visitors explore the true beauty of Bhutan.
+            </p>
+
+            <br>
+
+            <p>
+            Our goal is to make every journey comfortable,
+            enjoyable and unforgettable.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages" id="packages">
+
+    <div class="section-title">
+        <h2>Our Tour Packages</h2>
+        <p>Choose your unforgettable Bhutan experience.</p>
+    </div>
+
+    <div class="package-grid">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80"
+            alt="Bhutan cultural tour">
+
+            <div class="card-content">
+                <h3>Cultural Heritage Tour</h3>
+                <p>
+                Discover Bhutanese traditions, monasteries,
+                ancient dzongs and vibrant local festivals.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80"
+            alt="Himalayan adventure">
+
+            <div class="card-content">
+                <h3>Adventure & Trekking</h3>
+                <p>
+                Explore spectacular Himalayan scenery,
+                mountain trails and beautiful valleys.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=800&q=80"
+            alt="Luxury holiday">
+
+            <div class="card-content">
+                <h3>Luxury Bhutan Holiday</h3>
+                <p>
+                Enjoy personalised holidays, premium
+                accommodation and exclusive experiences.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="destinations">
+
+    <div class="section-title">
+        <h2>Explore Popular Destinations</h2>
+        <p>Discover the most beautiful places in Bhutan.</p>
+    </div>
+
+    <div class="destination-grid">
+
+        <div class="destination">
+            <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=700&q=80"
+            alt="Paro Bhutan">
+            <h3>Paro</h3>
+        </div>
+
+        <div class="destination">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80"
+            alt="Thimphu">
+            <h3>Thimphu</h3>
+        </div>
+
+        <div class="destination">
+            <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=700&q=80"
+            alt="Punakha">
+            <h3>Punakha</h3>
+        </div>
+
+        <div class="destination">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=80"
+            alt="Bumthang">
+            <h3>Bumthang</h3>
+        </div>
+
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-us">
+
+    <h2>Why Choose ST Travels?</h2>
+
+    <div class="features">
+
+        <div class="feature">
+            <h3>Local Expertise</h3>
+            <p>Experience Bhutan through local knowledge
+            and authentic experiences.</p>
+        </div>
+
+        <div class="feature">
+            <h3>Personalised Tours</h3>
+            <p>Travel itineraries designed around
+            your interests and preferences.</p>
+        </div>
+
+        <div class="feature">
+            <h3>Memorable Experiences</h3>
+            <p>Discover Bhutan's culture, nature,
+            adventure and hospitality.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+    <div class="section-title">
+        <h2>Plan Your Bhutan Journey</h2>
+        <p>Contact ST Travels to start planning your trip.</p>
+    </div>
+
+    <div class="contact-container">
+
+        <form id="enquiryForm">
+
+            <input type="text" id="name"
+            placeholder="Your Full Name" required>
+
+            <input type="email" id="email"
+            placeholder="Your Email Address" required>
+
+            <input type="text" id="country"
+            placeholder="Your Country">
+
+            <input type="text" id="tour"
+            placeholder="Tour Package Interested In">
+
+            <textarea id="message" rows="5"
+            placeholder="Tell us about your travel plans..."
+            required></textarea>
+
+            <button type="submit" class="btn">
+                Send Enquiry
+            </button>
+
+        </form>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <h2 style="color:#f5c65d;">ST TRAVELS</h2>
+
+    <p>Discover Bhutan – The Land of Happiness</p>
+
+    <p>Bhutan | Travel | Culture | Adventure</p>
+
+    <p>© 2026 ST Travels. All Rights Reserved.</p>
+
+</footer>
+
+<script>
+document.getElementById("enquiryForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const country = document.getElementById("country").value;
+    const tour = document.getElementById("tour").value;
+    const message = document.getElementById("message").value;
+
+    const subject = encodeURIComponent(
+        "New Tour Enquiry - ST Travels"
+    );
+
+    const body = encodeURIComponent(
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\nCountry: " + country +
+        "\nTour: " + tour +
+        "\nMessage: " + message
+    );
+
+    // Replace with the official ST Travels email address
+    window.location.href =
+        "mailto:YOUR-EMAIL@example.com?subject="
+        + subject + "&body=" + body;
+
+});
+</script>
+
+</body>
+</html>
